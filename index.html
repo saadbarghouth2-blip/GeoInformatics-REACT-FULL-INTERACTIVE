@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="background-color: #00050a; color-scheme: dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoInformatics</title>
+  
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.style.backgroundColor = '#ffffff';
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.backgroundColor = '#00050a';
+        localStorage.setItem('theme', 'dark'); 
+      }
+    })();
+  </script>
+  <script>
+
+  (function() {
+    const t = localStorage.getItem('theme') || 'dark'; // الوضع الافتراضي داكن
+    if (t === 'dark') document.documentElement.classList.add('dark');
+  })();
+  
+</script>
+</head>
+<body style="background-color: #00050a; margin: 0;">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
